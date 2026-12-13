@@ -1,0 +1,30 @@
+{
+	"id": "cultivo",
+	"name": "Cultivo Mágico",
+	"currency": { "name": "Maná" },
+	"click": { "label": "¡Cosechar!", "value": 1 },
+	"colors": {
+		"background": "#14251a",
+		"panel": "#24402c",
+		"accent": "#b98cff",
+		"text": "#eefae9"
+	},
+	"prestige": {
+		"currency": "Semillas ancestrales",
+		"action": "Ritual de renacimiento",
+		"threshold": 100000,
+		"bonus": 0.1
+	},
+	"generators": [
+		{ "id": "semilla",  "name": "Semilla brillante", "base_cost": 15,     "base_production": 0.1 },
+		{ "id": "hada",     "name": "Hada jardinera",    "base_cost": 100,    "base_production": 1 },
+		{ "id": "arbol",    "name": "Árbol de maná",     "base_cost": 1100,   "base_production": 8 },
+		{ "id": "criatura", "name": "Criatura lunar",    "base_cost": 12000,  "base_production": 47 },
+		{ "id": "bosque",   "name": "Bosque ancestral",  "base_cost": 130000, "base_production": 260 },
+		{ "id": "g6", "name": "Lago de maná", "base_cost": 1400000, "base_production": 1400 },
+		{ "id": "g7", "name": "Torre de los druidas", "base_cost": 20000000, "base_production": 7800 },
+		{ "id": "g8", "name": "Dragón jardinero", "base_cost": 330000000, "base_production": 44000 },
+		{ "id": "g9", "name": "Reino encantado", "base_cost": 5100000000, "base_production": 260000 },
+		{ "id": "g10", "name": "Árbol del mundo", "base_cost": 75000000000, "base_production": 1600000 }
+	]
+}

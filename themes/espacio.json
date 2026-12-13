@@ -1,0 +1,30 @@
+{
+	"id": "espacio",
+	"name": "Colonia Espacial",
+	"currency": { "name": "Cristales" },
+	"click": { "label": "¡Extraer!", "value": 1 },
+	"colors": {
+		"background": "#0b1026",
+		"panel": "#1a2350",
+		"accent": "#5ee7ff",
+		"text": "#e6f0ff"
+	},
+	"prestige": {
+		"currency": "Núcleos estelares",
+		"action": "Saltar a otra galaxia",
+		"threshold": 100000,
+		"bonus": 0.1
+	},
+	"generators": [
+		{ "id": "sonda",     "name": "Sonda minera",      "base_cost": 15,     "base_production": 0.1 },
+		{ "id": "dron",      "name": "Dron recolector",   "base_cost": 100,    "base_production": 1 },
+		{ "id": "refineria", "name": "Refinería orbital", "base_cost": 1100,   "base_production": 8 },
+		{ "id": "carguero",  "name": "Nave de carga",     "base_cost": 12000,  "base_production": 47 },
+		{ "id": "estacion",  "name": "Estación estelar",  "base_cost": 130000, "base_production": 260 },
+		{ "id": "g6", "name": "Ascensor espacial", "base_cost": 1400000, "base_production": 1400 },
+		{ "id": "g7", "name": "Colonia lunar", "base_cost": 20000000, "base_production": 7800 },
+		{ "id": "g8", "name": "Esfera de Dyson", "base_cost": 330000000, "base_production": 44000 },
+		{ "id": "g9", "name": "Portal estelar", "base_cost": 5100000000, "base_production": 260000 },
+		{ "id": "g10", "name": "Motor de curvatura", "base_cost": 75000000000, "base_production": 1600000 }
+	]
+}

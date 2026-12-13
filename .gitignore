@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.import.tmp
+/android/
+
+# Builds
+/build/
+*.apk
+*.aab
+*.idsig
+
+# Firmas y credenciales (NUNCA subir)
+*.keystore
+*.jks
+export_credentials.cfg
+.env

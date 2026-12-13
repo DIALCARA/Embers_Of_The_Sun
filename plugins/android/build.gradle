@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.library' version '8.6.1'
+}
+
+// Las mismas dependencias deben declararse en addons/dialcara_services/plugin.gd (el .aar no las incluye)
+ext.deps = [
+    'androidx.core:core:1.13.1',
+    'androidx.credentials:credentials:1.3.0',
+    'androidx.credentials:credentials-play-services-auth:1.3.0',
+    'com.google.android.libraries.identity.googleid:googleid:1.1.1',
+    'com.google.firebase:firebase-messaging:24.1.0',
+]
+
+android {
+    namespace 'com.dialcara.services'
+    compileSdk 36
+    defaultConfig {
+        minSdk 24
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly 'org.godotengine:godot:4.7.2.stable'
+    deps.each { implementation it }
+}
+
+tasks.register('copyAar', Copy) {
+    from layout.buildDirectory.file('outputs/aar/DialcaraServices-release.aar')
+    into file('../../addons/dialcara_services/bin')
+    rename { 'dialcara-services.aar' }
+}
+afterEvaluate { tasks.named('assembleRelease') { finalizedBy 'copyAar' } }

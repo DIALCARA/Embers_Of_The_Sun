@@ -1,0 +1,30 @@
+{
+	"id": "robots",
+	"name": "Fábrica de Robots",
+	"currency": { "name": "Piezas" },
+	"click": { "label": "¡Ensamblar!", "value": 1 },
+	"colors": {
+		"background": "#16181d",
+		"panel": "#2a2f38",
+		"accent": "#ff6b3d",
+		"text": "#eceff4"
+	},
+	"prestige": {
+		"currency": "Chips cuánticos",
+		"action": "Actualizar la IA",
+		"threshold": 100000,
+		"bonus": 0.1
+	},
+	"generators": [
+		{ "id": "brazo",   "name": "Brazo mecánico",   "base_cost": 15,     "base_production": 0.1 },
+		{ "id": "bot",     "name": "Mini-bot",         "base_cost": 100,    "base_production": 1 },
+		{ "id": "linea",   "name": "Línea de montaje", "base_cost": 1100,   "base_production": 8 },
+		{ "id": "fabrica", "name": "Robot-fábrica",    "base_cost": 12000,  "base_production": 47 },
+		{ "id": "ia",      "name": "IA central",       "base_cost": 130000, "base_production": 260 },
+		{ "id": "g6", "name": "Ciudad robótica", "base_cost": 1400000, "base_production": 1400 },
+		{ "id": "g7", "name": "Nanoenjambre", "base_cost": 20000000, "base_production": 7800 },
+		{ "id": "g8", "name": "Mente colmena", "base_cost": 330000000, "base_production": 44000 },
+		{ "id": "g9", "name": "Fábrica orbital", "base_cost": 5100000000, "base_production": 260000 },
+		{ "id": "g10", "name": "Singularidad", "base_cost": 75000000000, "base_production": 1600000 }
+	]
+}

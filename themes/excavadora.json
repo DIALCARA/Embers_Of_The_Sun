@@ -1,0 +1,74 @@
+{
+	"id": "excavadora",
+	"planet": "tierra",
+	"name": "Embers of the Sun",
+	"currency": { "name": "Oro" },
+	"click": { "label": "¡Cavar!", "value": 1 },
+	"colors": {
+		"background": "#22170f",
+		"panel": "#3a2819",
+		"accent": "#f2b134",
+		"text": "#f5ead6"
+	},
+	"economy": {
+		"cost_growth": 1.15,
+		"offline_max_hours": 4,
+		"offline_efficiency": 0.5,
+		"upgrade_tiers": [
+			{ "owned": 10,  "cost_mult": 25,      "mult": 2 },
+			{ "owned": 25,  "cost_mult": 500,     "mult": 2 },
+			{ "owned": 50,  "cost_mult": 25000,   "mult": 2 },
+			{ "owned": 100, "cost_mult": 5000000, "mult": 3 }
+		],
+		"milestones": [
+			{ "owned": 25, "mult": 2 }, { "owned": 50, "mult": 2 }, { "owned": 100, "mult": 2 }, { "owned": 150, "mult": 2 },
+			{ "owned": 200, "mult": 2 }, { "owned": 300, "mult": 2 }, { "owned": 400, "mult": 2 }, { "owned": 500, "mult": 2 }
+		],
+		"cap": { "base": 200, "per_prestige": 50, "per_sunken": 10, "max": 500 }
+	},
+	"prestige": {
+		"currency": "Reliquias",
+		"action": "Volver a la superficie",
+		"description": "Sube a la superficie con las reliquias que encontraste. Empiezas a cavar de cero, pero cada reliquia aumenta toda tu producción un 10% para siempre.",
+		"threshold": 1000000,
+		"exponent": 0.25,
+		"bonus": 0.1
+	},
+	"generators": [
+		{ "id": "pico", "name": "Pico oxidado", "base_cost": 15, "base_production": 0.1,
+		  "upgrade_names": ["Picos templados", "Picos de acero", "Picos de diamante", "Picos encantados"] },
+		{ "id": "minero", "name": "Minero", "base_cost": 100, "base_production": 1,
+		  "upgrade_names": ["Cascos con linterna", "Turnos dobles", "Mineros veteranos", "Gremio de mineros"] },
+		{ "id": "taladro", "name": "Taladro eléctrico", "base_cost": 1100, "base_production": 8,
+		  "upgrade_names": ["Brocas reforzadas", "Motor turbo", "Brocas de tungsteno", "Taladro sónico"] },
+		{ "id": "excavadora", "name": "Excavadora", "base_cost": 12000, "base_production": 47,
+		  "upgrade_names": ["Pala hidráulica", "Orugas todoterreno", "Excavadora gigante", "Flota autónoma"] },
+		{ "id": "tuneladora", "name": "Tuneladora", "base_cost": 130000, "base_production": 260,
+		  "upgrade_names": ["Cabezal giratorio", "Escudo térmico", "Tuneladora nuclear", "Perforadora del núcleo"] },
+		{ "id": "dinamita", "name": "Brigada de dinamita", "base_cost": 1400000, "base_production": 1400,
+		  "upgrade_names": ["Mechas largas", "Explosivos plásticos", "Cargas dirigidas", "Demolición sísmica"] },
+		{ "id": "cantera", "name": "Mina a cielo abierto", "base_cost": 20000000, "base_production": 7800,
+		  "upgrade_names": ["Camiones gigantes", "Terrazas escalonadas", "Turnos nocturnos", "Megacantera"] },
+		{ "id": "laser", "name": "Perforadora láser", "base_cost": 330000000, "base_production": 44000,
+		  "upgrade_names": ["Lentes de cuarzo", "Láser pulsado", "Haz de plasma", "Láser orbital"] },
+		{ "id": "gusano", "name": "Gusano mecánico", "base_cost": 5100000000, "base_production": 260000,
+		  "upgrade_names": ["Mandíbulas de titanio", "Segmentos extra", "Gusano reina", "Enjambre de gusanos"] },
+		{ "id": "ciudad", "name": "Ciudad subterránea", "base_cost": 75000000000, "base_production": 1600000,
+		  "upgrade_names": ["Ascensores rápidos", "Barrios mineros", "Metrópolis profunda", "Capital del subsuelo"] },
+		{ "id": "manto", "name": "Sonda del manto", "base_cost": 1000000000000, "base_production": 10000000,
+		  "upgrade_names": ["Blindaje térmico", "Refrigeración líquida", "Sondas gemelas", "Red de sondas"] },
+		{ "id": "nucleo", "name": "Forja del núcleo", "base_cost": 14000000000000, "base_production": 65000000,
+		  "upgrade_names": ["Crisol de hierro", "Corazón de magma", "Forja estelar", "Núcleo dominado"] }
+	],
+	"upgrades": [
+		{ "id": "guantes",   "name": "Guantes de cuero",  "effect": "click_add",   "value": 1,    "cost": 50,      "unlock_lifetime": 20 },
+		{ "id": "martillo",  "name": "Martillo pesado",   "effect": "click_mult",  "value": 2,    "cost": 500,     "unlock_lifetime": 200 },
+		{ "id": "certero",   "name": "Golpe certero",     "effect": "click_pps",   "value": 0.01, "cost": 5000,    "unlock_lifetime": 2000 },
+		{ "id": "suerte",    "name": "Pico de la suerte", "effect": "click_mult",  "value": 2,    "cost": 50000,   "unlock_lifetime": 20000 },
+		{ "id": "vetas",     "name": "Vetas ricas",       "effect": "global_mult", "value": 1.5,  "cost": 250000,  "unlock_lifetime": 100000 },
+		{ "id": "fiebre",    "name": "Fiebre del oro",    "effect": "click_pps",   "value": 0.02, "cost": 2000000, "unlock_lifetime": 1000000 },
+		{ "id": "mapas",     "name": "Mapas geológicos",  "effect": "global_mult", "value": 1.5,  "cost": 500000000,      "unlock_lifetime": 100000000 },
+		{ "id": "ecos",      "name": "Ecos del núcleo",   "effect": "click_pps",   "value": 0.03, "cost": 50000000000,    "unlock_lifetime": 10000000000 },
+		{ "id": "era",       "name": "Era dorada",        "effect": "global_mult", "value": 2,    "cost": 10000000000000, "unlock_lifetime": 1000000000000 }
+	]
+}

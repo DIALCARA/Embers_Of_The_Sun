@@ -1,0 +1,30 @@
+{
+	"id": "cafe",
+	"name": "Imperio del Café",
+	"currency": { "name": "Monedas" },
+	"click": { "label": "¡Servir!", "value": 1 },
+	"colors": {
+		"background": "#2a1b14",
+		"panel": "#4a3226",
+		"accent": "#e8a87c",
+		"text": "#fbf1e6"
+	},
+	"prestige": {
+		"currency": "Acciones de oro",
+		"action": "Vender la empresa",
+		"threshold": 100000,
+		"bonus": 0.1
+	},
+	"generators": [
+		{ "id": "carrito",    "name": "Carrito de café", "base_cost": 15,     "base_production": 0.1 },
+		{ "id": "barista",    "name": "Barista",         "base_cost": 100,    "base_production": 1 },
+		{ "id": "cafeteria",  "name": "Cafetería",       "base_cost": 1100,   "base_production": 8 },
+		{ "id": "tostadora",  "name": "Tostadora",       "base_cost": 12000,  "base_production": 47 },
+		{ "id": "franquicia", "name": "Franquicia",      "base_cost": 130000, "base_production": 260 },
+		{ "id": "g6", "name": "Cadena regional", "base_cost": 1400000, "base_production": 1400 },
+		{ "id": "g7", "name": "Plantación propia", "base_cost": 20000000, "base_production": 7800 },
+		{ "id": "g8", "name": "Fábrica de cápsulas", "base_cost": 330000000, "base_production": 44000 },
+		{ "id": "g9", "name": "Marca global", "base_cost": 5100000000, "base_production": 260000 },
+		{ "id": "g10", "name": "Café en Marte", "base_cost": 75000000000, "base_production": 1600000 }
+	]
+}

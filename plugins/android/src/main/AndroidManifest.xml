@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 13+: permiso para mostrar notificaciones (se pide en el juego, en el momento oportuno) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Para volver a programar los avisos locales al encender el móvil -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application>
+        <!-- Registro del plugin para Godot (sistema de plugins v2) -->
+        <meta-data
+            android:name="org.godotengine.plugin.v2.DialcaraServices"
+            android:value="com.dialcara.services.DialcaraServices" />
+
+        <!-- Notificaciones locales programadas (mina llena, bono del día...) -->
+        <receiver
+            android:name="com.dialcara.services.LocalNotificationReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.dialcara.services.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Push con el juego abierto (con el juego cerrado las muestra el propio Android) -->
+        <service
+            android:name="com.dialcara.services.PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_dialcara" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="dialcara_general" />
+    </application>
+</manifest>

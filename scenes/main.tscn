@@ -1,0 +1,283 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scenes/mine/mine_view.gd" id="2_mine"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.133, 0.09, 0.059, 1)
+
+[node name="Mine" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_mine")
+
+[node name="Margin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CurrencyBox" type="VBoxContainer" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -6
+
+[node name="Title" type="Label" parent="Margin/Layout/TopBar/CurrencyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Idle"
+text_overrun_behavior = 3
+
+[node name="AmountRow" type="HBoxContainer" parent="Margin/Layout/TopBar/CurrencyBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CurrencyAmount" type="Label" parent="Margin/Layout/TopBar/CurrencyBox/AmountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.04, 0.9)
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="RateRow" type="VBoxContainer" parent="Margin/Layout/TopBar/CurrencyBox/AmountRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -4
+
+[node name="CurrencyName" type="Label" parent="Margin/Layout/TopBar/CurrencyBox/AmountRow/RateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Oro"
+
+[node name="RateLabel" type="Label" parent="Margin/Layout/TopBar/CurrencyBox/AmountRow/RateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.04, 0.9)
+theme_override_font_sizes/font_size = 26
+text = "+0/s"
+
+[node name="IconRow" type="HBoxContainer" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="MissionsButton" type="Button" parent="Margin/Layout/TopBar/IconRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+focus_mode = 0
+
+[node name="StoreButton" type="Button" parent="Margin/Layout/TopBar/IconRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+focus_mode = 0
+
+[node name="SettingsButton" type="Button" parent="Margin/Layout/TopBar/IconRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+focus_mode = 0
+
+[node name="InfoRow" type="HBoxContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InfoSpacer" type="Control" parent="Margin/Layout/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PrestigeButton" type="Button" parent="Margin/Layout/InfoRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Reliquias"
+
+[node name="BoostButton" type="Button" parent="Margin/Layout/InfoRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "x2"
+
+[node name="ClickArea" type="Control" parent="Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+mouse_filter = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="ShopMargin" type="MarginContainer" parent="Margin/Layout/ShopPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="ShopLayout" type="VBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopHeader" type="HBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GeneratorsTab" type="Button" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/ShopHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+button_pressed = true
+text = "Generadores"
+
+[node name="UpgradesTab" type="Button" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/ShopHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+text = "Mejoras"
+
+[node name="AchievementsTab" type="Button" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/ShopHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+text = "Logros"
+
+[node name="HeaderSpacer" type="Control" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/ShopHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BuyModeButton" type="Button" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/ShopHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "x1"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+
+[node name="Lists" type="VBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="GeneratorList" type="VBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll/Lists"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 10
+
+[node name="UpgradeList" type="VBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll/Lists"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 10
+
+[node name="AchievementList" type="VBoxContainer" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll/Lists"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/separation = 10
+
+[node name="AchievementSummary" type="Label" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll/Lists/AchievementList"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0 logros"
+horizontal_alignment = 1
+
+[node name="NoUpgradesLabel" type="Label" parent="Margin/Layout/ShopPanel/ShopMargin/ShopLayout/Scroll/Lists"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sigue comprando generadores para desbloquear mejoras"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FloatingLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
