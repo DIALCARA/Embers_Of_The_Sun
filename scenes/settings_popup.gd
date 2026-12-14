@@ -2,6 +2,9 @@ class_name SettingsPopup
 extends Modal
 ## Ventana de Opciones.
 
+## La política de privacidad, publicada en Firebase Hosting (firebase/public/privacidad.html).
+const PRIVACY_URL := "https://dialcara-labs-tech.web.app/privacidad.html"
+
 
 func _build() -> void:
 	var text := Themes.color("text")
@@ -33,6 +36,10 @@ func _build() -> void:
 	if Cloud.enabled:
 		add_button(tr("Cuenta y nube") + "  ›", Themes.color("panel").lightened(0.12), text).pressed.connect(func():
 			switch_to.emit(AccountPopup.new()))
+	if Shop.store != null and Shop.store.privacy_required():  # UE y similares: cambiar el consentimiento de anuncios
+		add_button(tr("Privacidad de los anuncios") + "  ›", Themes.color("panel").lightened(0.12), text).pressed.connect(Shop.store.show_privacy)
+	add_button(tr("Política de privacidad") + "  ›", Themes.color("panel").lightened(0.12), text).pressed.connect(func():
+		OS.shell_open(PRIVACY_URL))
 	# Borrar la partida (antes en la barra de desarrollo): siempre con confirmación
 	add_button(tr("Reiniciar"), Themes.color("panel").lightened(0.12), Color("ff8a7a")).pressed.connect(func():
 		switch_to.emit(ConfirmPopup.create(

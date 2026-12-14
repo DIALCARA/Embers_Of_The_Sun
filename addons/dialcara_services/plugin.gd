@@ -24,6 +24,9 @@ class AndroidExport extends EditorExportPlugin:
 		"androidx.credentials:credentials-play-services-auth:1.3.0",
 		"com.google.android.libraries.identity.googleid:googleid:1.1.1",
 		"com.google.firebase:firebase-messaging:24.1.0",
+		"com.android.billingclient:billing:8.0.0",
+		"com.google.android.gms:play-services-ads:24.4.0",
+		"com.google.android.ump:user-messaging-platform:3.2.0",
 	]
 
 	func _get_name() -> String:

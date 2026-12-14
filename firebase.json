@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "firebase/public",
+    "ignore": ["**/.*"],
+    "cleanUrls": false
+  },
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  }
+}

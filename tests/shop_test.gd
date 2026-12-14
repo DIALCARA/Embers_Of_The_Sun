@@ -214,9 +214,98 @@ func _ready() -> void:
 	if hour_count >= 0 and hour_count < Shop.FIND_FREE_PER_HOUR:
 		_check(Shop.finds_this_hour == hour_count + 1, "y cuenta para el límite por hora")
 
+	await _play_store_tests()
+
 	TestUtil.clear_dir(Saves.save_dir)
 	print("\n%s" % ("TODO OK" if _failures == 0 else "%d FALLOS" % _failures))
 	get_tree().quit(1 if _failures > 0 else 0)
+
+
+## Compras y anuncios REALES (PlayStore) con un Google Play falso (FakePlay).
+func _play_store_tests() -> void:
+	print("Google Play (con un Play falso)")
+	TestUtil.clear_dir(Saves.save_dir)
+	Shop.load_store()
+	var fake := FakePlay.new()
+	var ps := PlayStore.new()
+	add_child(ps)
+	ps.setup(fake)
+	Shop.store = ps
+	_check(fake.calls.has("billingStart") and fake.calls.has("adsInit"), "al empezar conecta con Play y AdMob")
+	fake.products = ["gems_small", "no_ads", "starter_pack", "vip_monthly", "season_pass"]
+	fake.emit_signal("billing_products", JSON.stringify({"gems_small": "S/ 2.90", "vip_monthly": "S/ 14.90"}))
+	_check(Shop.price("gems_small") == "S/ 2.90", "el precio sale de Play, en la moneda del jugador")
+	_check(Shop.purchase("gems_small") and fake.calls.has("billingBuy:gems_small") and Shop.gems == 0,
+		"comprar abre el pago de Play; aún no entrega nada")
+	var buy := {"ids": ["gems_small"], "token": "t1", "acknowledged": false}
+	fake.emit_signal("billing_purchased", JSON.stringify(buy))
+	_check(Shop.gems == 100 and fake.calls.has("billingConsume:t1"), "Play confirma: +100 gemas y se consume")
+	fake.emit_signal("billing_purchased", JSON.stringify(buy))
+	fake.emit_signal("billing_owned", JSON.stringify([buy]))
+	_check(Shop.gems == 100, "la misma compra nunca se entrega dos veces")
+	fake.emit_signal("billing_owned", JSON.stringify([{"ids": ["no_ads"], "token": "t2", "acknowledged": true},
+		{"ids": ["starter_pack"], "token": "t3", "acknowledged": true}]))
+	_check(Shop.no_ads and Shop.starter_bought and Shop.gems == 100, "al reinstalar se recupera lo permanente sin repetir gemas")
+	Shop.starter_bought = false
+	fake.emit_signal("billing_owned", JSON.stringify([{"ids": ["starter_pack"], "token": "t4", "acknowledged": false}]))
+	_check(Shop.starter_bought and Shop.gems == 400 and fake.calls.has("billingAcknowledge:t4"),
+		"una compra a medias (sin confirmar) se entrega y se confirma")
+	fake.emit_signal("billing_owned", JSON.stringify([{"ids": ["vip_monthly"], "token": "t5", "acknowledged": false}]))
+	_check(Shop.is_vip() and Shop.vip_until <= Shop.now() + PlayStore.SUB_GRACE + 1.0 and fake.calls.has("billingAcknowledge:t5"),
+		"suscripción activa en Play: VIP unos días por delante, renovándose")
+	var failed: Array = []
+	Shop.purchase_failed.connect(func(_id, why): failed.append(why))
+	fake.emit_signal("billing_failed", "gems_small", "cancelled")
+	fake.emit_signal("billing_failed", "gems_small", "network")
+	_check(failed == ["network"], "si falla avisa; si se cancela, no")
+	fake.emit_signal("billing_purchased", JSON.stringify({"ids": ["season_pass"], "token": "t6", "acknowledged": false}))
+	_check(Shop.season.get("premium", false) and fake.calls.has("billingConsume:t6"), "el pase se consume (se compra cada temporada)")
+	Shop.load_store()
+	_check(Shop.delivered.has("t1") and Shop.delivered.has("t6"), "las compras entregadas se guardan")
+
+	print("AdMob (con un Play falso)")
+	var got := [0]
+	fake.rewarded = true
+	_check(Shop.show_rewarded(func(): got[0] += 1) and fake.calls.has("adsShowRewarded"), "con vídeo cargado lo muestra")
+	fake.emit_signal("ad_rewarded")
+	fake.emit_signal("ad_closed", true)
+	await get_tree().process_frame
+	_check(got[0] == 1, "si se ve entero, premio al cerrar")
+	Shop.show_rewarded(func(): got[0] += 1)
+	fake.emit_signal("ad_closed", false)
+	await get_tree().process_frame
+	_check(got[0] == 1, "si se cierra antes, no hay premio")
+	Shop.store = null
+	ps.queue_free()
+	fake.free()
+
+
+## Google Play y AdMob falsos: mismas señales y métodos que el plugin DialcaraServices.
+class FakePlay extends Object:
+	signal billing_products(json: String)
+	signal billing_owned(json: String)
+	signal billing_purchased(json: String)
+	signal billing_failed(id: String, why: String)
+	signal billing_unavailable(why: String)
+	signal ads_ready
+	signal ad_rewarded
+	signal ad_closed(earned: bool)
+	signal ad_failed(why: String)
+	var calls: Array = []
+	var products: Array = []
+	var rewarded := false
+
+	func billingStart(_inapp, _subs) -> void: calls.append("billingStart")
+	func billingHas(id: String) -> bool: return products.has(id)
+	func billingBuy(id: String) -> void: calls.append("billingBuy:" + id)
+	func billingConsume(t: String) -> void: calls.append("billingConsume:" + t)
+	func billingAcknowledge(t: String) -> void: calls.append("billingAcknowledge:" + t)
+	func adsInit(_r, _i) -> void: calls.append("adsInit")
+	func adsRewardedReady() -> bool: return rewarded
+	func adsShowRewarded() -> void: calls.append("adsShowRewarded")
+	func adsShowInterstitial() -> void: calls.append("adsShowInterstitial")
+	func adsPrivacyRequired() -> bool: return false
+	func adsShowPrivacy() -> void: pass
 
 
 ## Botón de la fila cuyo título es 'title'.

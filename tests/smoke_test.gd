@@ -132,6 +132,17 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_check(Workshop.seen_intro and not Workshop.has_news() and Workshop.pages_unlocked() == 1,
 		"visto: sin aviso; 1 página del diario")
+	var ws: WorkshopPopup = main._modal
+	_check(ws.room.zones == 3 and ws.spot == "pizarra" and ws.room.zone == 0, "se entra en la forja, con la pizarra de Ferra abierta")
+	_check(ws.content.get_child_count() > 2 and ws.spot_news("diario"), "la pizarra tiene contenido; '!' en el diario (página nueva)")
+	ws.open_spot("diario")
+	_check(ws.room.zone == 2 and ws.spot == "diario", "el diario está en el rincón de Elva")
+	ws.open_spot("vitrina")
+	_check(_press(ws, tr("Recursos y objetos")), "la vitrina lleva al inventario")
+	await get_tree().process_frame
+	_check(main._modal == ws and ws._child is InventoryPopup, "el inventario se abre encima del taller")
+	ws.close_spot()
+	_check(ws.spot == "" and _find(ws, tr("Vitrina")) != null, "sin objeto abierto, el panel lista los de la zona")
 	main._close_modal()
 
 	print("Las casetas de la superficie")
@@ -141,15 +152,35 @@ func _ready() -> void:
 	var junta: Rect2 = main.mine.building_global_rect(2)
 	_check(barracks.end.x <= house.position.x and junta.position.x >= house.end.x, "barracón, taller y Junta, de izquierda a derecha")
 	_touch(barracks.get_center(), 0)
-	_check(main._modal is BarracksPopup, "tocar el barracón abre el turno extra")
-	main._close_modal()
-	_touch(junta.get_center(), 0)
-	_check(main._modal is JuntaPopup, "tocar la Junta abre volver a la superficie y los logros")
-	var ver: Array = main._modal.find_children("*", "Button", true, false).filter(func(b): return b.text.begins_with(tr("Ver los logros")))
-	if not ver.is_empty():
-		ver[0].pressed.emit()
+	_check(main._modal is BarracksPopup, "tocar el barracón entra en él")
+	var bar: BarracksPopup = main._modal
 	await get_tree().process_frame
-	_check(main._modal is AchievementsPopup, "desde la Junta, los logros")
+	_check(bar.room.zones == 3 and bar.room.zone == 1 and bar.spot == "", "el barracón empieza en la mesa de la cuadrilla")
+	Combat.geodes = 5
+	bar.open_spot("bram")
+	_check(_press(bar, tr("Mejorar")) and Workshop.level("bram") == 1 and Combat.geodes == 0, "en la mesa se mejora a Bram")
+	bar.open_spot("campana")
+	_check(bar.room.zone == 2 and bar.spot == "campana", "la campana del turno extra está en la salida")
+	bar.room.go_zone(0)
+	await get_tree().process_frame
+	_check(bar.spot == "", "al deslizar a otra zona se cierra el panel del objeto")
+	var pt: Vector2 = bar.room.spot_point("literas")
+	bar.room._tap(pt)
+	_check(bar.spot == "literas", "tocar las literas en la sala abre su panel")
+	main._close_modal()
+	Workshop.crew = {}
+	Game.refresh_bonuses()
+	_touch(junta.get_center(), 0)
+	_check(main._modal is JuntaPopup and main._modal.spot == "mesa", "tocar la Junta entra en el despacho")
+	var jp: JuntaPopup = main._modal
+	await get_tree().process_frame
+	jp.open_spot("logros")
+	_check(jp.room.zone == 1 and _press(jp, tr("Ver los logros")), "en la sala de la Orden, el cuadro de honor")
+	await get_tree().process_frame
+	_check(main._modal == jp and jp._child is AchievementsPopup, "los logros se abren encima de la Junta")
+	jp._child.close()
+	await get_tree().process_frame
+	_check(main._modal == jp and not is_instance_valid(jp._child), "al cerrarlos se vuelve a la Junta")
 	main._close_modal()
 	_check(DayNight.period(13.0) == "dia" and DayNight.period(23.0) == "noche" and DayNight.period(18.7) == "tarde"
 		and DayNight.period(3.0) == "noche", "el cielo sigue la hora: día, atardecer y noche")
@@ -283,6 +314,24 @@ func _touch(pos: Vector2, finger: int, keep_pressed: bool = false) -> void:
 		var up := down.duplicate()
 		up.pressed = false
 		_main._input(up)
+
+
+## Botón cuyo texto empieza por 'text' dentro de una ventana (o null).
+func _find(m: Node, text: String) -> Button:
+	for b in m.find_children("*", "Button", true, false):
+		if b.text.begins_with(text) or b.text.ends_with(text) or text in b.text:
+			return b
+	return null
+
+
+## Pulsa ese botón como un toque (SafeTap mira que el dedo no se moviera). false si no está o está apagado.
+func _press(m: Node, text: String) -> bool:
+	var b := _find(m, text)
+	if b == null or b.disabled:
+		return false
+	b.button_down.emit()
+	b.pressed.emit()
+	return true
 
 
 func _check(cond: bool, label: String) -> void:

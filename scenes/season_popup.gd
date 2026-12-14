@@ -33,8 +33,8 @@ func _build() -> void:
 		Shop.XP_PER_MINUTE, Shop.XP_PER_ACHIEVEMENT, Shop.XP_PER_PRESTIGE])
 
 	if not premium:
-		var buy := add_button(tr("Pase premium  ·  %s") % Shop.PRODUCTS.season_pass.price, accent, Themes.color("background"))
-		buy.disabled = not Shop.available()
+		var buy := add_button(tr("Pase premium  ·  %s") % Shop.price("season_pass"), accent, Themes.color("background"))
+		buy.disabled = not Shop.can_buy("season_pass")
 		SafeTap.connect_tap(buy, func(): Shop.purchase("season_pass"))
 
 	for t in range(1, Shop.SEASON_TIERS + 1):

@@ -47,7 +47,7 @@ var _ad_overlay: MockAdOverlay
 var _level: Control  # nivel de combate abierto (tapa la mina)
 var _lore_queue: Array[Cinematic] = []  # momentos de historia esperando su turno
 var _junta_badge: Label     # "!" en la Junta: volver a la superficie ya daría reliquias
-var _barracks_badge: Label  # "!" en el barracón: hay turno extra gratis
+var _barracks_badge: Label  # "!" en el barracón: turno extra gratis, geodas de los liberados o cuadrilla de vuelta
 var _find: LuckyFind  # hallazgo (cofre) en pantalla
 var _icons := {}  # botón -> HudIcon (la barra superior va con iconos, ver _make_icons)
 var _guide: FerraGuide  # Ferra explicando algo (tutoriales e indicaciones, ver _check_guide)
@@ -101,6 +101,7 @@ func _ready() -> void:
 		_apply_skin()
 		_refresh())
 	Shop.purchase_completed.connect(_on_purchase_completed)
+	Shop.purchase_failed.connect(_on_purchase_failed)
 	Shop.gems_granted.connect(func(n: int, why: String): _show_toast(tr("+%d gemas") % n, why))
 	Shop.mock_ad_started.connect(_on_mock_ad_started)
 	Shop.mock_interstitial_started.connect(func(s: float): _on_mock_ad_started(s, tr("PUBLICIDAD SIMULADA")))
@@ -310,10 +311,10 @@ func _new_badge() -> Label:
 
 
 ## "!" en la Junta cuando volver a la superficie ya da reliquias, y en el barracón cuando hay turno
-## extra gratis (los vídeos no avisan: siempre los hay).
+## extra gratis (los vídeos no avisan: siempre los hay), geodas de los liberados o alguien de vuelta.
 func _refresh_building_badges() -> void:
 	var calm := _modal == null and _level == null and mine.layout != null
-	for pair in [[_junta_badge, 2, JuntaPopup.has_news()], [_barracks_badge, 0, Shop.can_claim_free_boost()]]:
+	for pair in [[_junta_badge, 2, JuntaPopup.has_news()], [_barracks_badge, 0, BarracksPopup.has_news()]]:
 		var badge: Label = pair[0]
 		var show: bool = calm and pair[2]
 		if badge.visible != show:
@@ -528,8 +529,8 @@ func _check_guide() -> void:
 		say(tr("Gea ha levantado su orden y nos dice dónde están los que faltan. Los encontrarás atrapados en las expediciones, y mis llaves ya cuestan siempre lo mismo."),
 			func(): return mine.grieta_global_rect(), "tras_gea")
 	if Workshop.pending_geodes() >= 1 and Workshop.rescued > 0:
-		say(tr("Los liberados conocen las vetas de geodas: cada uno trae una al día. Recógelas en el taller."),
-			func(): return mine.house_global_rect(), "geodas_hundidos")
+		say(tr("Los liberados duermen en el barracón y conocen las vetas de geodas: cada uno trae una al día. Recógelas allí, en el saco."),
+			func(): return mine.building_global_rect(0), "geodas_hundidos")
 	if Workshop.selene_main >= 1 and not Selene.is_night(Saves.now()):
 		say(tr("¿Has visto la luna de la mina? Crece y mengua igual que la de verdad. Cuando esté llena, mira la superficie: Selene vuelve a asomarse."),
 			func(): return mine.moon_global_rect(), "luna_fases")
@@ -891,7 +892,21 @@ func _refresh_boost() -> void:
 func _on_purchase_completed(product_id: String) -> void:
 	Feedback.collect()
 	var title_text: String = tr(Shop.PRODUCTS[product_id].title)
-	_show_toast(tr("¡Compra completada!"), title_text + (tr("  (simulada)") if OS.is_debug_build() else ""))
+	var simulated := OS.is_debug_build() and not (Shop.store != null and Shop.store.has(product_id))
+	_show_toast(tr("¡Compra completada!"), title_text + (tr("  (simulada)") if simulated else ""))
+
+
+## Una compra de Play que no salió (cancelarla no avisa).
+func _on_purchase_failed(_product_id: String, reason: String) -> void:
+	var why := tr("Inténtalo de nuevo más tarde.")
+	match reason:
+		"pending":
+			why = tr("El pago está pendiente: la recibirás en cuanto Google Play lo confirme.")
+		"network":
+			why = tr("Sin conexión con Google Play. Comprueba internet e inténtalo de nuevo.")
+		"owned":
+			why = tr("Ya la tienes: se ha recuperado.")
+	_show_toast(tr("La compra no se completó"), why)
 
 
 ## Gratis: vídeo. De pago: boost sin vídeo; si además un vídeo da más (Sin anuncios VIP), se elige.

@@ -336,6 +336,18 @@ func _ready() -> void:
 		main._open_modal(JuntaPopup)
 	if args.has("logros"):
 		main._open_modal(AchievementsPopup)
+	for a in args:  # dentro de una caseta: zona<N> (sala en esa zona, sin panel) o ver-<objeto> (panel abierto)
+		var inside := main._modal as Interior
+		if inside == null:
+			break
+		if a.begins_with("zona"):
+			await get_tree().process_frame
+			inside.room.go_zone(int(a.substr(4)))
+			inside.room.pan = inside.room.zone * inside.room.size.x
+		elif a.begins_with("ver-"):
+			await get_tree().process_frame
+			inside.open_spot(a.substr(4))
+			inside.room.pan = inside.room.zone * inside.room.size.x
 	for a in args:  # maqueta1..4: cómo se vería la entrada a las expediciones (tests/expedition_mock.gd)
 		if a.begins_with("maqueta"):
 			var m := int(a.substr(7))

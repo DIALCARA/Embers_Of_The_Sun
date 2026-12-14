@@ -667,11 +667,11 @@ func geode_tips() -> PackedStringArray:
 			tips.append(tr("Las expediciones se vuelven a abrir cuando esta mina llega a su capa: compra generadores más hondos."))
 			break
 	if trips_ready() > 0:
-		tips.append(tr("Tu cuadrilla ha vuelto de expedición: recoge sus geodas en la Grieta."))
+		tips.append(tr("Tu cuadrilla ha vuelto de expedición: recoge sus geodas en el tablón del barracón o en la Grieta."))
 	elif trips_unlocked() and trips.size() < trip_slots():
-		tips.append(tr("Manda a alguien de la cuadrilla de expedición desde la Grieta: vuelve con geodas aunque no juegues."))
+		tips.append(tr("Manda a alguien de la cuadrilla de expedición desde el barracón o la Grieta: vuelve con geodas aunque no juegues."))
 	if rescued > 0 and pend <= 0:
-		tips.append(tr("Cada liberado te trae 1 geoda al día: vuelve a por ellas al taller."))
+		tips.append(tr("Cada liberado te trae 1 geoda al día: recógelas en el barracón."))
 	if Combat.is_playable(1) and tips.size() < 2:
 		tips.append(tr("Cualquier expedición da geodas: búscalas en la roca (brillan en azul)."))
 	return tips

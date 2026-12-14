@@ -41,10 +41,13 @@ import java.util.Set;
  *    canjea en Firebase Auth por REST (core/cloud.gd).
  *  - Notificaciones push (Firebase Cloud Messaging): temas a los que se suscribe el móvil.
  *  - Notificaciones locales programadas (AlarmManager), sin servidor.
+ *  - Compras de Google Play (Billing.java) y anuncios de AdMob con su consentimiento (Ads.java).
  * En Godot: Engine.get_singleton("DialcaraServices").
  */
 public class DialcaraServices extends GodotPlugin {
     private static final int PERMISSION_REQUEST = 7301;
+    private Billing billing;
+    private Ads ads;
 
     public DialcaraServices(Godot godot) {
         super(godot);
@@ -64,6 +67,18 @@ public class DialcaraServices extends GodotPlugin {
         s.add(new SignalInfo("google_failed", String.class));
         s.add(new SignalInfo("push_token", String.class));
         s.add(new SignalInfo("notification_permission", Boolean.class));
+        // Compras (Billing.java)
+        s.add(new SignalInfo("billing_products", String.class));
+        s.add(new SignalInfo("billing_owned", String.class));
+        s.add(new SignalInfo("billing_purchased", String.class));
+        s.add(new SignalInfo("billing_failed", String.class, String.class));
+        s.add(new SignalInfo("billing_closed", String.class, Boolean.class));
+        s.add(new SignalInfo("billing_unavailable", String.class));
+        // Anuncios (Ads.java)
+        s.add(new SignalInfo("ads_ready"));
+        s.add(new SignalInfo("ad_rewarded"));
+        s.add(new SignalInfo("ad_closed", Boolean.class));
+        s.add(new SignalInfo("ad_failed", String.class));
         return s;
     }
 
@@ -112,6 +127,85 @@ public class DialcaraServices extends GodotPlugin {
                 emit("google_failed", e.getClass().getSimpleName() + ": " + e.getMessage());
             }
         });
+    }
+
+    // --- Compras (Google Play Billing) -------------------------------------------
+
+    @UsedByGodot
+    public void billingStart(String[] inapp, String[] subs) {
+        Activity a = getActivity();
+        if (a == null) return;
+        if (billing == null) billing = new Billing(a, this::emit);
+        billing.start(inapp, subs);
+    }
+
+    @UsedByGodot
+    public boolean billingHas(String productId) {
+        return billing != null && billing.hasProduct(productId);
+    }
+
+    @UsedByGodot
+    public void billingBuy(String productId) {
+        if (billing == null) {
+            emit("billing_failed", productId, "not_ready");
+            return;
+        }
+        billing.buy(productId);
+    }
+
+    @UsedByGodot
+    public void billingConsume(String token) {
+        if (billing != null) billing.consume(token);
+    }
+
+    @UsedByGodot
+    public void billingAcknowledge(String token) {
+        if (billing != null) billing.acknowledge(token);
+    }
+
+    @Override
+    public void onMainResume() {
+        super.onMainResume();
+        if (billing != null) billing.refresh();  // compras hechas fuera del juego (pendientes, canjes)
+    }
+
+    // --- Anuncios (AdMob) ---------------------------------------------------------
+
+    @UsedByGodot
+    public void adsInit(String rewardedUnit, String interstitialUnit) {
+        Activity a = getActivity();
+        if (a == null) return;
+        if (ads == null) ads = new Ads(a, this::emit);
+        ads.init(rewardedUnit, interstitialUnit);
+    }
+
+    @UsedByGodot
+    public boolean adsRewardedReady() {
+        return ads != null && ads.rewardedReady();
+    }
+
+    @UsedByGodot
+    public void adsShowRewarded() {
+        if (ads == null) {
+            emit("ad_failed", "not_ready");
+            return;
+        }
+        ads.showRewarded();
+    }
+
+    @UsedByGodot
+    public void adsShowInterstitial() {
+        if (ads != null) ads.showInterstitial();
+    }
+
+    @UsedByGodot
+    public boolean adsPrivacyRequired() {
+        return ads != null && ads.privacyOptionsRequired();
+    }
+
+    @UsedByGodot
+    public void adsShowPrivacy() {
+        if (ads != null) ads.showPrivacyOptions();
     }
 
     // --- Push (FCM) -----------------------------------------------------------

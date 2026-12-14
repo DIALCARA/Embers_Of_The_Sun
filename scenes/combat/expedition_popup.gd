@@ -31,9 +31,7 @@ var _reserve: Button
 var _reserve_note: Label
 var _video: Button
 var _sweep_result: Dictionary = {}  ## último barrido (se enseña bajo la ficha)
-var _crew_box: VBoxContainer        ## la cuadrilla de expedición
-var _pick := ""                     ## miembro elegido para mandar
-var _trip_labels: Array = []        ## [Label, salida] para ir contando el tiempo
+var _crew_box: TripBoard           ## la cuadrilla de expedición
 
 
 func _init() -> void:
@@ -72,10 +70,8 @@ func _build() -> void:
 		if Combat.is_playable(lv.n):
 			selected = lv.n
 	select(selected)
-	_crew_box = VBoxContainer.new()
-	_crew_box.add_theme_constant_override("separation", 10)
+	_crew_box = TripBoard.new(self)
 	content.add_child(_crew_box)
-	_build_crew()
 	SafeTap.connect_tap(add_button(tr("Cerrar"), Themes.color("panel").lightened(0.12), text), close)
 	Combat.changed.connect(_refresh_attempts)
 	_refresh_attempts()
@@ -84,18 +80,6 @@ func _build() -> void:
 func _process(_delta: float) -> void:
 	if _attempts_label:
 		_refresh_attempts()
-	var rebuild_crew := false
-	for pair in _trip_labels:
-		var t: Dictionary = pair[1]
-		var left := Workshop.trip_left(t)
-		if left <= 0.0:
-			rebuild_crew = true
-		else:
-			var txt := tr("%s · vuelve en %s · trae %d geodas") % [Workshop.member_short(t.member), NumberFormat.format_duration(left), int(t.geodes)]
-			if pair[0].text != txt:
-				pair[0].text = txt
-	if rebuild_crew:
-		_build_crew()
 
 
 func _refresh_attempts() -> void:
@@ -226,92 +210,6 @@ func _result_card(r: Dictionary) -> Control:
 	l.add_theme_font_size_override("font_size", 20)
 	l.add_theme_color_override("font_color", Color("8fe6ff"))
 	return l
-
-
-## La cuadrilla de expedición: quién está fuera, qué trae y a quién mandar.
-func _build_crew() -> void:
-	for c in _crew_box.get_children():
-		_crew_box.remove_child(c)
-		c.queue_free()
-	_trip_labels.clear()
-	if not Workshop.trips_unlocked():
-		return
-	var text := Themes.color("text")
-	var accent := Themes.color("accent")
-	var dim := text.darkened(0.3)
-	_crew_lbl(28, accent, tr("Cuadrilla de expedición"))
-	var next_at := -1
-	for at: int in Workshop.TRIP_SLOT_AT:
-		if Workshop.rescued < at:
-			next_at = at
-			break
-	var slots := tr("Fuera: %d de %d.") % [Workshop.trips.size(), Workshop.trip_slots()]
-	if next_at > 0:
-		slots += " " + tr("Con %d liberados podrás mandar a uno más.") % next_at
-	_crew_lbl(18, dim, tr("Manda a alguien de la cuadrilla: baja solo y vuelve con geodas, aunque no juegues. Cuanto más nivel tiene, más trae.") + " " + slots)
-	for t in Workshop.trips:
-		if Workshop.trip_left(t) <= 0.0:
-			_crew_lbl(21, Color("8ee06a"), tr("%s ha vuelto con %d geodas") % [Workshop.member_short(t.member), int(t.geodes)])
-		else:
-			_trip_labels.append([_crew_lbl(21, text, ""), t])
-	var ready := 0
-	for t in Workshop.trips:
-		if Workshop.trip_left(t) <= 0.0:
-			ready += int(t.geodes)
-	if ready > 0:
-		var cb := _crew_btn(tr("Recoger %d geodas") % ready, accent, Themes.color("background"), _crew_box)
-		SafeTap.connect_tap(cb, func():
-			if Workshop.collect_trips() > 0:
-				Feedback.collect()
-				_build_crew())
-	if Workshop.trips.size() >= Workshop.trip_slots():
-		return
-	var free: Array = Workshop.CREW.keys().filter(func(m): return not Workshop.is_away(m))
-	if free.is_empty():
-		return
-	if not free.has(_pick):
-		_pick = free[0]
-	_crew_lbl(19, text, tr("¿Quién baja?"))
-	var who := HBoxContainer.new()
-	who.add_theme_constant_override("separation", 8)
-	_crew_box.add_child(who)
-	for m: String in free:
-		var sel := m == _pick
-		var mb := _crew_btn("%s\n%s" % [Workshop.member_short(m), tr("Nivel %d") % Workshop.level(m)],
-			accent if sel else Themes.color("panel").lightened(0.12), Themes.color("background") if sel else text, who)
-		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		SafeTap.connect_tap(mb, func():
-			_pick = m
-			_build_crew())
-	_crew_lbl(19, text, tr("¿Cuánto tiempo?"))
-	var how_long := HBoxContainer.new()
-	how_long.add_theme_constant_override("separation", 8)
-	_crew_box.add_child(how_long)
-	for h: int in Workshop.TRIP_GEODES:
-		var db := _crew_btn(tr("%d h") % h + "\n" + tr("+%d geodas") % Workshop.trip_geodes(_pick, h),
-			Themes.color("panel").lightened(0.2), text, how_long)
-		db.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		SafeTap.connect_tap(db, func():
-			if Workshop.send_trip(_pick, h):
-				Feedback.buy()
-				_pick = ""
-				_build_crew())
-
-
-func _crew_lbl(size: int, color: Color, txt: String) -> Label:
-	var l := add_label(size, color, txt)
-	content.remove_child(l)
-	_crew_box.add_child(l)
-	return l
-
-
-func _crew_btn(txt: String, fill: Color, color: Color, parent: Control) -> Button:
-	var b := add_button(txt, fill, color)
-	b.custom_minimum_size.y = 76
-	b.add_theme_font_size_override("font_size", 21)
-	content.remove_child(b)
-	parent.add_child(b)
-	return b
 
 
 ## El corte del planeta: superficie, las 4 capas, el núcleo, tu pozo y los 5 lugares unidos por

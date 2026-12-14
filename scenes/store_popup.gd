@@ -16,10 +16,13 @@ func _build() -> void:
 
 	add_label(40, text, tr("Tienda"))
 	add_label(28, accent, tr("%s gemas") % NumberFormat.format(Shop.gems))
+	var play_ok := Shop.store != null and Shop.store.billing_ok
 	if not Shop.available():
 		add_label(20, text.darkened(0.4), tr("Las compras aún no están disponibles en esta versión."))
-	elif OS.is_debug_build():
+	elif OS.is_debug_build() and not play_ok:
 		add_label(18, text.darkened(0.45), tr("Modo desarrollo: compras y anuncios SIMULADOS (no se cobra nada)."))
+	elif not play_ok:
+		add_label(19, text.darkened(0.35), tr("Google Play no responde ahora mismo. Comprueba la conexión y vuelve a abrir la tienda."))
 
 	# --- Ofertas
 	if Shop.can_purchase("starter_pack"):
@@ -100,7 +103,7 @@ func _build() -> void:
 
 func _product(id: String, desc: String) -> void:
 	var p: Dictionary = Shop.PRODUCTS[id]
-	_offer(tr(p.title), desc, p.price, Shop.available() and Shop.can_purchase(id), func(): Shop.purchase(id))
+	_offer(tr(p.title), desc, Shop.price(id), Shop.can_buy(id), func(): Shop.purchase(id))
 
 
 func _section(title: String) -> void:

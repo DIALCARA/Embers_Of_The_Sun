@@ -5,15 +5,18 @@ extends Node
 ## y sobrevive al prestige y a "Reiniciar".
 ##
 ## BACKEND
-##   Las compras y anuncios reales necesitan Google Play Billing y AdMob (plugins de Godot) y la app
-##   dada de alta en Play Console. Hasta entonces se usa un backend SIMULADO, solo en builds de
-##   desarrollo: las compras se completan al instante y los anuncios duran unos segundos.
-##   En una build de publicación sin backend real, comprar y ver anuncios aparece como "no disponible".
+##   En el móvil, compras y anuncios son REALES (PlayStore: Google Play Billing + AdMob, por el plugin
+##   DialcaraServices). Play solo vende los productos dados de alta en Play Console; mientras no lo
+##   estén, en las builds de desarrollo se usa el backend SIMULADO (compras al instante, vídeos de
+##   unos segundos), igual que en el PC y en las pruebas. En una build de publicación sin Play,
+##   comprar aparece como "no disponible".
 
 signal changed
 ## Gemas recibidas fuera de una compra directa (logros del pase, VIP diaria...), para avisar al jugador.
 signal gems_granted(amount: int, reason: String)
 signal purchase_completed(product_id: String)
+## Una compra real que no salió (sin conexión, pendiente de pago, error de Play). Cancelar no avisa.
+signal purchase_failed(product_id: String, reason: String)
 ## Se abrió un cofre perdido (para las misiones).
 signal find_opened
 ## Backend simulado: empieza un "vídeo con recompensa" de 'seconds' segundos (la interfaz lo muestra).
@@ -115,6 +118,8 @@ var finds_this_hour: int = 0
 var skins_owned: Array = ["clasico"]
 var skin: String = "clasico"
 var season: Dictionary = {}
+var delivered: Array = []   ## tokens de compras de Play ya entregadas (para no entregar dos veces)
+var store: PlayStore        ## compras y anuncios reales (solo en el móvil)
 
 var _minute_timer: float = 0.0
 var _ad_reward: Callable
@@ -123,6 +128,10 @@ var _last_interstitial := -1.0e18
 
 func _ready() -> void:
 	load_store()
+	if Engine.has_singleton("DialcaraServices"):
+		store = PlayStore.new()
+		add_child(store)
+		store.setup(Engine.get_singleton("DialcaraServices"))
 	sessions += 1
 	_save_and_notify()
 	Game.achievement_unlocked.connect(func(_a): add_season_xp(XP_PER_ACHIEVEMENT))
@@ -146,9 +155,23 @@ func now() -> float:
 	return Saves.now()
 
 
-## true si se puede comprar / ver anuncios (backend simulado en desarrollo; real cuando exista).
+## true si se puede comprar / ver anuncios (real en el móvil; simulado en desarrollo).
 func available() -> bool:
-	return OS.is_debug_build()
+	return store != null or OS.is_debug_build()
+
+
+## ¿Se puede comprar este producto ahora? (lo vende Play, o estamos en desarrollo)
+func can_buy(product_id: String) -> bool:
+	if not PRODUCTS.has(product_id) or not can_purchase(product_id):
+		return false
+	return (store != null and store.has(product_id)) or OS.is_debug_build()
+
+
+## Precio para mostrar: el de Play, con la moneda del jugador. Sin Play, el orientativo (desarrollo) o "—".
+func price(product_id: String) -> String:
+	if store != null and store.prices.has(product_id):
+		return store.prices[product_id]
+	return PRODUCTS[product_id].price if OS.is_debug_build() else "—"
 
 
 # --- Estado derivado ------------------------------------------------------------
@@ -217,14 +240,54 @@ func can_watch_boost_ad() -> bool:
 
 # --- Compras ---------------------------------------------------------------------
 
-## Compra un producto con dinero real (simulado en desarrollo). Devuelve true si se completó.
+## Compra un producto con dinero real. Con Play, abre su ventana de pago y devuelve true: la entrega
+## llega después (purchase_completed). En desarrollo sin Play, se completa al instante.
 func purchase(product_id: String) -> bool:
-	if not available() or not PRODUCTS.has(product_id) or not can_purchase(product_id):
+	if not can_buy(product_id):
 		return false
-	# Backend simulado: la compra se completa al instante.
+	if store != null and store.has(product_id):
+		store.buy(product_id)
+		return true
 	_deliver(product_id)
 	purchase_completed.emit(product_id)
 	return true
+
+
+## Entrega una compra real de Play (una vez por token).
+func deliver_real(product_id: String, token: String) -> void:
+	mark_delivered(token)
+	_deliver(product_id)
+	purchase_completed.emit(product_id)
+
+
+func mark_delivered(token: String) -> void:
+	if token == "" or delivered.has(token):
+		return
+	delivered.append(token)
+	if delivered.size() > 300:
+		delivered = delivered.slice(delivered.size() - 300)
+	_save_and_notify()
+
+
+## Recupera lo permanente de una compra que ya se entregó en otra instalación (sin repetir gemas).
+func restore(product_id: String) -> void:
+	match product_id:
+		"no_ads":
+			no_ads = true
+		"starter_pack":
+			starter_bought = true
+	_save_and_notify()
+
+
+## Suscripción activa según Play: sigue vigente 'grace' segundos más (se renueva cada vez que Play lo confirma).
+func keep_subscription(product_id: String, grace: float) -> void:
+	match product_id:
+		"vip_monthly":
+			vip_until = maxf(vip_until, now() + grace)
+			_grant_vip_daily()
+		"no_ads_vip":
+			no_ads_vip_until = maxf(no_ads_vip_until, now() + grace)
+	_save_and_notify()
 
 
 func can_purchase(product_id: String) -> bool:
@@ -306,8 +369,10 @@ func add_boost(hours: float, mult: float = BOOST_MULT) -> void:
 ## Los vídeos se ven SIEMPRE (también pagando): lo que da cada nivel de cuenta es una
 ## recompensa mejor SIN vídeo (reward_free_mult), no saltarse los vídeos.
 func show_rewarded(on_reward: Callable) -> bool:
-	if not available():
-		return false
+	if store != null and store.show_rewarded(on_reward):
+		return true
+	if not OS.is_debug_build():
+		return false  # (móvil) aún no hay vídeo cargado
 	_ad_reward = on_reward
 	mock_ad_started.emit(MOCK_AD_SECONDS)
 	get_tree().create_timer(MOCK_AD_SECONDS).timeout.connect(_finish_mock_ad)
@@ -425,7 +490,10 @@ func maybe_show_interstitial() -> bool:
 	if now() - _last_interstitial < INTERSTITIAL_GAP:
 		return false
 	_last_interstitial = now()
-	mock_interstitial_started.emit(MOCK_INTERSTITIAL_SECONDS)
+	if store != null:
+		store.show_interstitial()
+	else:
+		mock_interstitial_started.emit(MOCK_INTERSTITIAL_SECONDS)
 	return true
 
 
@@ -560,6 +628,7 @@ func load_store() -> void:
 	skins_owned = data.get("skins_owned", ["clasico"])
 	skin = str(data.get("skin", "clasico"))
 	season = data.get("season", {})
+	delivered = data.get("delivered", [])
 	# JSON guarda los números como decimales: los escalones cobrados se vuelven a enteros
 	for key in ["free", "paid"]:
 		season[key] = season.get(key, []).map(func(x): return int(x))
@@ -575,7 +644,7 @@ func _save_and_notify() -> void:
 		"vip_until": vip_until, "vip_last_daily": vip_last_daily,
 		"starter_bought": starter_bought, "boost_until": boost_until, "boost_mult": boost_mult, "sessions": sessions,
 		"free_boost_at": free_boost_at, "finds_hour_start": finds_hour_start, "finds_this_hour": finds_this_hour,
-		"skins_owned": skins_owned, "skin": skin, "season": season,
+		"skins_owned": skins_owned, "skin": skin, "season": season, "delivered": delivered,
 	}
 	var tmp := _path() + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
