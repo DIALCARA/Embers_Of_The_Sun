@@ -1,6 +1,6 @@
 extends Node
 ## Captura de pantalla con una partida de ejemplo (necesita ventana, no headless):
-##   godot --path . res://tests/screenshot.tscn -- <ruta_salida.png> [tema] [offline|taller|caseta|intro0..intro6|...] --save-dir=user://test_saves
+##   godot --path . res://tests/screenshot.tscn -- <ruta_salida.png> [tema] [offline|taller|caseta|intro0..intro6|...|play] --save-dir=user://test_saves
 
 func _ready() -> void:
 	if Saves.save_dir == Saves.DEFAULT_DIR:
@@ -28,7 +28,17 @@ func _ready() -> void:
 		Shop.no_ads = true  # turno extra gratis a la vista
 
 	var main: Control = load("res://scenes/main.tscn").instantiate()
-	add_child(main)
+	var view: SubViewport  # play: 1080x1920 exactos (ficha de Play), aunque la pantalla sea más baja
+	if args.has("play"):
+		view = SubViewport.new()
+		view.size = Vector2i(1080, 1920)
+		view.size_2d_override = Vector2i(720, 1280)
+		view.size_2d_override_stretch = true
+		view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(view)
+		view.add_child(main)
+	else:
+		add_child(main)
 
 	# Partida de ejemplo: algo de dinero y algunos generadores comprados
 	Game.earn(2500.0)
@@ -368,6 +378,8 @@ func _ready() -> void:
 	for i in 40:  # deja terminar animaciones de entrada y avisos
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(out)
+	var shot := (view if view else get_viewport()).get_texture().get_image()
+	shot.convert(Image.FORMAT_RGB8)
+	shot.save_png(out)
 	print("Captura: ", out)
 	get_tree().quit()

@@ -2,8 +2,9 @@
 
 - **Título (todas las lenguas, máx. 30):** Embers of the Sun: Idle Miner
 - **Icono 512×512:** [icon_512.png](icon_512.png)
-- **Capturas (1080×1920):** [capturas/](capturas/): `es_*` y `en_*` (1 mina, 2 expedición, 3 taller, 4 historia, 5 Selene, 6 archivo). Se regeneran con `tests/screenshot.tscn` (`--resolution 675x1200 … lang-xx`).
-- **Política de privacidad y borrado de datos:** `firebase/public/privacidad.html` y `borrar-datos.html` (falta poner el correo de contacto y publicarlas en Firebase Hosting).
+- **Gráfico de funciones 1024×500:** [grafico_1024x500.png](grafico_1024x500.png) (se genera con `node art/feature/make_feature.mjs`; vale para todos los idiomas)
+- **Capturas (1080×1920):** [capturas/](capturas/): `es_*` y `en_*` (1 mina, 2 expedición, 3 taller, 4 historia, 5 Selene, 6 archivo, 7 rutas; rehechas el 2026-12-28). Se regeneran con `tests/screenshot.tscn` (`… play lang-xx`: 1080x1920 exactos).
+- **Política de privacidad y borrado de datos:** `firebase/public/privacidad.html` y `borrar-datos.html` (contacto: soporte@apks.dialcara.tech; falta publicarlas en Firebase Hosting).
 - **Categoría:** Juegos → Simulación (alternativa: Casual). **Etiquetas:** idle, minería, incremental, aventura.
 - **Contiene anuncios:** sí. **Compras en la aplicación:** sí.
 - Límites de Play: descripción corta 80 caracteres; larga 4000.
@@ -21,7 +22,7 @@ El Sol se apaga y el mundo se congela. Los dioses antiguos partieron su fuego en
 ⛏ UNA MINA QUE TRABAJA POR TI
 Contrata mineros, taladros, tuneladoras y hasta una forja en el núcleo. Tu mina sigue produciendo oro aunque no estés jugando.
 
-🔥 EXPEDICIONES DE ACCIÓN
+🔥 EXPEDICIONES POR TURNOS
 Baja por la Grieta en cinco niveles distintos: raíces vivas, lluvia de cristal, ríos de magma… y la cámara de Gea, guardiana de la Brasa de la Tierra.
 
 🗝 RESCATA A LA PRIMERA EXPEDICIÓN
@@ -52,7 +53,7 @@ The Sun is fading and the world is freezing. The ancient gods split its fire int
 ⛏ A MINE THAT WORKS FOR YOU
 Hire miners, drills, tunnel borers and even a forge in the core. Your mine keeps producing gold even when you're not playing.
 
-🔥 ACTION EXPEDITIONS
+🔥 TURN-BASED EXPEDITIONS
 Go down the Rift through five different levels: living roots, crystal rain, rivers of magma… and the chamber of Gaia, guardian of Earth's Ember.
 
 🗝 RESCUE THE FIRST EXPEDITION
@@ -83,7 +84,7 @@ O Sol está se apagando e o mundo está congelando. Os deuses antigos dividiram 
 ⛏ UMA MINA QUE TRABALHA POR VOCÊ
 Contrate mineiros, furadeiras, tuneladoras e até uma forja no núcleo. Sua mina continua produzindo ouro mesmo quando você não está jogando.
 
-🔥 EXPEDIÇÕES DE AÇÃO
+🔥 EXPEDIÇÕES POR TURNOS
 Desça pela Fenda em cinco níveis diferentes: raízes vivas, chuva de cristal, rios de magma… e a câmara de Gaia, guardiã da Brasa da Terra.
 
 🗝 RESGATE A PRIMEIRA EXPEDIÇÃO
@@ -114,7 +115,7 @@ Le Soleil s'éteint et le monde gèle. Les dieux anciens ont brisé son feu en B
 ⛏ UNE MINE QUI TRAVAILLE POUR TOI
 Engage des mineurs, des foreuses, des tunneliers et même une forge au cœur de la planète. Ta mine continue de produire de l'or même quand tu ne joues pas.
 
-🔥 DES EXPÉDITIONS D'ACTION
+🔥 DES EXPÉDITIONS AU TOUR PAR TOUR
 Descends par la Faille à travers cinq niveaux différents : racines vivantes, pluie de cristal, rivières de magma… et la chambre de Gaïa, gardienne de la Braise de la Terre.
 
 🗝 SAUVE LA PREMIÈRE EXPÉDITION
@@ -145,7 +146,7 @@ Il Sole si sta spegnendo e il mondo gela. Gli antichi dèi hanno diviso il suo f
 ⛏ UNA MINIERA CHE LAVORA PER TE
 Assumi minatori, trivelle, talpe meccaniche e perfino una forgia nel nucleo. La tua miniera continua a produrre oro anche quando non giochi.
 
-🔥 SPEDIZIONI D'AZIONE
+🔥 SPEDIZIONI A TURNI
 Scendi nella Fenditura attraverso cinque livelli diversi: radici vive, pioggia di cristallo, fiumi di magma… e la camera di Gea, custode della Brace della Terra.
 
 🗝 SALVA LA PRIMA SPEDIZIONE
@@ -176,7 +177,7 @@ Die Sonne erlischt und die Welt erfriert. Die alten Götter haben ihr Feuer in G
 ⛏ EINE MINE, DIE FÜR DICH ARBEITET
 Heuere Bergleute, Bohrer, Tunnelbohrer und sogar eine Schmiede im Erdkern an. Deine Mine produziert weiter Gold, auch wenn du nicht spielst.
 
-🔥 ACTION-EXPEDITIONEN
+🔥 RUNDENBASIERTE EXPEDITIONEN
 Steig durch den Riss in fünf verschiedene Level hinab: lebende Wurzeln, Kristallregen, Magmaflüsse … und die Kammer von Gaia, der Hüterin der Glut der Erde.
 
 🗝 RETTE DIE ERSTE EXPEDITION
@@ -207,7 +208,7 @@ Kostenlos spielbar. Enthält Werbung und optionale In-Game-Käufe.
 ⛏ ШАХТА, КОТОРАЯ РАБОТАЕТ ЗА ТЕБЯ
 Нанимай шахтёров, буры, проходческие щиты и даже кузницу в ядре. Шахта добывает золото, даже когда ты не играешь.
 
-🔥 ЭКСПЕДИЦИИ С ЭКШЕНОМ
+🔥 ПОШАГОВЫЕ ЭКСПЕДИЦИИ
 Спускайся через Разлом на пять разных уровней: живые корни, кристальный дождь, реки магмы… и чертог Геи, хранительницы Угля Земли.
 
 🗝 СПАСИ ПЕРВУЮ ЭКСПЕДИЦИЮ
@@ -238,7 +239,7 @@ Güneş sönüyor ve dünya donuyor. Kadim tanrılar onun ateşini Korlara böl�
 ⛏ SENİN İÇİN ÇALIŞAN BİR MADEN
 Madenciler, matkaplar, tünel açıcılar ve hatta çekirdekte bir demirhane tut. Sen oynamasan da madenin altın üretmeye devam eder.
 
-🔥 AKSİYON DOLU SEFERLER
+🔥 SIRA TABANLI SEFERLER
 Yarık'tan beş farklı seviyeye in: canlı kökler, kristal yağmuru, magma nehirleri… ve Dünya'nın Kor'unun koruyucusu Gaia'nın odası.
 
 🗝 İLK SEFERİ KURTAR
@@ -269,7 +270,7 @@ Matahari meredup dan dunia membeku. Para dewa kuno membagi apinya menjadi Bara d
 ⛏ TAMBANG YANG BEKERJA UNTUKMU
 Rekrut penambang, bor, mesin terowongan, bahkan tempa di inti bumi. Tambangmu tetap menghasilkan emas meski kamu tidak bermain.
 
-🔥 EKSPEDISI PENUH AKSI
+🔥 EKSPEDISI BERBASIS GILIRAN
 Turuni Celah melalui lima level berbeda: akar hidup, hujan kristal, sungai magma… dan ruang Gaia, penjaga Bara Bumi.
 
 🗝 SELAMATKAN EKSPEDISI PERTAMA
@@ -300,7 +301,7 @@ Gratis dimainkan. Berisi iklan dan pembelian opsional dalam game.
 ⛏ きみの代わりに働く鉱山
 鉱夫、ドリル、トンネル掘削機、さらには核の鍛冶場まで。プレイしていない間も、鉱山は金を生み続ける。
 
-🔥 アクション満載の探検
+🔥 ターン制の探検
 裂け目を下り、5つのステージへ。生きた根、結晶の雨、マグマの川……そして地球の残り火を守るガイアの広間。
 
 🗝 第一次遠征隊を救え
@@ -331,7 +332,7 @@ Gratis dimainkan. Berisi iklan dan pembelian opsional dalam game.
 ⛏ 당신 대신 일하는 광산
 광부, 드릴, 터널 굴착기, 심지어 핵의 대장간까지 고용하세요. 플레이하지 않을 때도 광산은 계속 금을 생산합니다.
 
-🔥 액션 탐험
+🔥 턴제 탐험
 균열을 따라 다섯 개의 스테이지로 내려가세요. 살아 있는 뿌리, 수정 비, 마그마의 강… 그리고 지구의 불씨를 지키는 가이아의 방.
 
 🗝 첫 원정대를 구출하세요
@@ -362,7 +363,7 @@ Gratis dimainkan. Berisi iklan dan pembelian opsional dalam game.
 ⛏ 替你干活的矿井
 雇佣矿工、钻机、隧道掘进机，甚至核心里的锻炉。即使你不在线，矿井也会持续产出金子。
 
-🔥 动作探险
+🔥 回合制探险
 沿着裂隙深入五个不同关卡：活的树根、水晶雨、岩浆之河……还有守护地球余烬的盖亚大厅。
 
 🗝 营救第一支探险队
@@ -393,7 +394,7 @@ Gratis dimainkan. Berisi iklan dan pembelian opsional dalam game.
 ⛏ 替你工作的礦井
 僱用礦工、鑽機、隧道掘進機，甚至核心裡的鍛爐。即使你不在線上，礦井也會持續產出金子。
 
-🔥 動作探險
+🔥 回合制探險
 沿著裂隙深入五個不同關卡：活的樹根、水晶雨、岩漿之河……還有守護地球餘燼的蓋亞大廳。
 
 🗝 營救第一支探險隊

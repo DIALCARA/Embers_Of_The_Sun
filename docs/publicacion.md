@@ -12,7 +12,7 @@ Marca cada paso al terminarlo y avísame cuando haya que tocar el código (pasos
   - Los precios salen de Play, en la moneda de cada jugador.
 - Anuncios con **AdMob** (vídeos con recompensa y publicidad entre niveles), con el formulario de consentimiento de Google (UMP) que exige la UE. Ahora usan los **IDs de prueba** de Google.
 - Opciones → «Privacidad de los anuncios» (solo donde la ley lo pide) y «Política de privacidad».
-- **Llave de subida** creada en `E:\Diego\Proyectos Propios\Idles\keys\` (fuera de git). **Haz una copia de esa carpeta fuera del PC.**
+- **Llave de subida** creada en `D:\Dialcara_keys\` (fuera de git; nueva desde el 2026-12-28). **Haz una copia de esa carpeta fuera del PC.**
 - **AAB firmado:** `powershell -File tools\export_release.ps1` → `build\embers-release.aab`.
 - Páginas de privacidad y borrado de datos en `firebase/public/`; `firebase.json` listo para publicarlas.
 
@@ -57,17 +57,17 @@ Los IDs tienen que ser **exactamente** estos:
 ## 4. Firebase ⚙
 
 1. Consola de Firebase → Configuración del proyecto → app Android `com.dialcara.excavadora` → «Añadir huella digital». Añade las dos:
-   - **SHA-1 de la llave de subida:** `C1:03:74:12:AE:50:E4:87:55:39:D2:5E:7F:BA:A6:FA:AE:61:2A:A1`.
+   - **SHA-1 de la llave de subida:** `F9:A6:20:F2:D6:B3:14:AE:0F:74:71:53:73:98:1D:CF:85:45:0F:B3`.
    - **SHA-1 de la llave de firma de Play:** aparece en Play Console → Integridad de la app → Firma de apps, después de subir el primer AAB.
    - Sin la segunda, el inicio de sesión con Google no funcionará en la versión descargada de Play.
-2. Dime el **correo de contacto** que crees. Lo pongo, junto con la fecha, en las páginas de privacidad.
+2. Correo de contacto: `soporte@apks.dialcara.tech` (ya puesto en las páginas de privacidad, 2026-12-28).
 3. Para publicar las páginas, ejecuta `npx firebase-tools login` una vez (abre el navegador). Después las publico yo con `npx firebase-tools deploy --only hosting`. Quedarán en:
    - https://dialcara-labs-tech.web.app/privacidad.html
    - https://dialcara-labs-tech.web.app/borrar-datos.html
 
 ## 5. Ficha y formularios de Play Console
 
-- **Ficha de la tienda:** textos, icono y capturas en [store/ficha.md](store/ficha.md). Falta el gráfico de funciones de 1024×500 (lo hago cuando quieras).
+- **Ficha de la tienda:** textos, icono y capturas en [store/ficha.md](store/ficha.md). El gráfico de funciones está en [store/grafico_1024x500.png](store/grafico_1024x500.png).
 - **Política de privacidad:** la URL de privacidad del paso 4.
 - **Anuncios:** «Sí, contiene anuncios».
 - **Acceso a la app:** sin restricciones (no hace falta iniciar sesión).

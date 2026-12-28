@@ -1,11 +1,11 @@
 # Exporta el AAB firmado para subir a Google Play (preset "Android Play" -> build/embers-release.aab).
 # La llave de subida y su contraseña NO están en el repositorio: se leen de
-#   E:\Diego\Proyectos Propios\Idles\keys\embers-upload.properties   (path, alias, password)
+#   D:\Dialcara_keys\embers-upload.properties   (path, alias, password)
 # y se pasan a Godot por variables de entorno, solo durante la exportación.
 # Antes de cada subida a Play: subir version/code (y version/name) en export_presets.cfg (preset.1)
 # y config/version en project.godot.
 #   Uso:  powershell -File tools\export_release.ps1
-param([string]$Keys = "E:\Diego\Proyectos Propios\Idles\keys\embers-upload.properties")
+param([string]$Keys = "D:\Dialcara_keys\embers-upload.properties")
 
 $ErrorActionPreference = "Stop"
 $project = Split-Path -Parent $PSScriptRoot
@@ -18,7 +18,7 @@ $env:GODOT_ANDROID_KEYSTORE_RELEASE_PATH = $props.path
 $env:GODOT_ANDROID_KEYSTORE_RELEASE_USER = $props.alias
 $env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD = $props.password
 if (-not $env:JAVA_HOME) {
-    $jdk = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory | Where-Object Name -like "jdk-17*" | Select-Object -First 1
+    $jdk = Get-ChildItem "$env:LOCALAPPDATA\Programs\Java", "C:\Program Files\Eclipse Adoptium" -Directory -ErrorAction SilentlyContinue | Where-Object Name -like "jdk-17*" | Select-Object -First 1
     $env:JAVA_HOME = $jdk.FullName
 }
 
