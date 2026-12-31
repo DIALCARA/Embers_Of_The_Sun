@@ -1,7 +1,28 @@
 # Publicar en Google Play: lista de pasos
 
-Estado a 2026-12-14. Lo técnico está hecho; lo que falta son cuentas y formularios que solo puedes hacer tú.
 Marca cada paso al terminarlo y avísame cuando haya que tocar el código (pasos con ⚙).
+
+## Dónde estamos (2026-12-31)
+
+**Hecho:**
+- Cuenta de Play Console (personal), app creada, productos creados y compras de prueba correctas.
+- Inicio de sesión con Google y guardado en la nube probados en la versión de Play.
+- Versión **2 (0.1.1)** en la prueba interna, con los anuncios reales. En Play Store el juego sale como «com.dialcara.excavadora (unreviewed)» hasta que Google lo revise.
+- AdMob: app, bloques `embers_recompensa` y `embers_intersticial`, y el móvil del usuario como dispositivo de prueba.
+- Páginas de privacidad, borrado de datos y `app-ads.txt` publicados.
+
+**En curso:**
+- Ficha de Play Store (textos e imágenes en español): el usuario tiene las instrucciones; falta que confirme que la guardó.
+- Ver un vídeo real en el móvil. La cuenta del usuario es de pago por las compras de prueba, así que el turno extra sale sin vídeo: se prueba con «+1 intento (ver vídeo)» en la Grieta. AdMob está en «Debe revisarse / Publicación limitada» hasta vincular la tienda, y puede que no salga ninguno.
+
+**Falta, en este orden:**
+1. Guardar la ficha y rellenar «Contenido de la aplicación» (apartado 5).
+2. ⚙ Propuesto, a la espera del sí del usuario: avisar cuando no hay vídeo disponible (ahora no dice nada) y no perder el cofre perdido (`scenes/find_popup.gd` lo cierra aunque `Shop.show_rewarded` devuelva false). Textos nuevos en los 13 idiomas; iría en la versión 3.
+3. AdMob: completar los datos de pago si sigue la barra roja, y el mensaje de RGPD.
+4. Comprobar que `soporte@apks.dialcara.tech` recibe correo.
+5. Prueba cerrada: reunir unas 15 personas (mínimo 12 durante 14 días seguidos). Se puede activar AdMob → Configuración → «Apps de prueba» mientras dure; **hay que quitarlo antes del lanzamiento**.
+6. Producción; después, vincular la tienda en AdMob.
+7. Del usuario: copia de `D:\Dialcara_keys` fuera del PC (no está en git) y consulta con un contador antes de lanzar.
 
 ## Ya hecho (código)
 
@@ -10,7 +31,7 @@ Marca cada paso al terminarlo y avísame cuando haya que tocar el código (pasos
   - Se recupera lo permanente al reinstalar.
   - Las suscripciones se renuevan mientras Play las confirme.
   - Los precios salen de Play, en la moneda de cada jugador.
-- Anuncios con **AdMob** (vídeos con recompensa y publicidad entre niveles), con el formulario de consentimiento de Google (UMP) que exige la UE. Ahora usan los **IDs de prueba** de Google.
+- Anuncios con **AdMob** (vídeos con recompensa y publicidad entre niveles), con el formulario de consentimiento de Google (UMP) que exige la UE. La versión de Play usa los IDs reales (2026-12-31); en desarrollo, los de prueba de Google.
 - Opciones → «Privacidad de los anuncios» (solo donde la ley lo pide) y «Política de privacidad».
 - **Llave de subida** creada en `D:\Dialcara_keys\` (fuera de git; nueva desde el 2026-12-28). **Haz una copia de esa carpeta fuera del PC.**
 - **AAB firmado:** `powershell -File tools\export_release.ps1` → `build\embers-release.aab`.
@@ -50,9 +71,10 @@ Los IDs tienen que ser **exactamente** estos:
 1. Crea la cuenta en https://admob.google.com y vincúlala a la app de Play.
 2. Crea 2 bloques de anuncios: **Bonificado** (vídeos con recompensa) e **Intersticial** (publicidad entre niveles).
 3. En «Privacidad y mensajes», crea el mensaje de **RGPD** (consentimiento europeo).
-4. Pásame el **ID de la app** (`ca-app-pub-…~…`) y los **2 IDs de bloque** (`ca-app-pub-…/…`).
-   - Yo los pongo en `core/play_store.gd` y en `AndroidManifest.xml`, y recompilo el plugin.
-5. Crea el archivo `app-ads.txt` que te da AdMob; lo publico en la web de Firebase.
+4. IDs de la app y de los 2 bloques: **puestos** el 2026-12-31 (`core/play_store.gd` y `AndroidManifest.xml` del plugin).
+5. `app-ads.txt`: **publicado** en https://dialcara-labs-tech.web.app/app-ads.txt. En Play Console, el sitio web de contacto tiene que ser `https://dialcara-labs-tech.web.app`.
+6. Añade tu móvil en AdMob → Configuración → Dispositivos de prueba **antes** de instalar una versión con anuncios reales.
+7. Al publicar el juego, vincula la app de AdMob con la ficha de Play.
 
 ## 4. Firebase ⚙
 
@@ -61,7 +83,7 @@ Los IDs tienen que ser **exactamente** estos:
    - **SHA-1 de la llave de firma de Play:** aparece en Play Console → Integridad de la app → Firma de apps, después de subir el primer AAB.
    - Sin la segunda, el inicio de sesión con Google no funcionará en la versión descargada de Play.
 2. Correo de contacto: `soporte@apks.dialcara.tech` (ya puesto en las páginas de privacidad, 2026-12-28).
-3. Para publicar las páginas, ejecuta `npx firebase-tools login` una vez (abre el navegador). Después las publico yo con `npx firebase-tools deploy --only hosting`. Quedarán en:
+3. Páginas **publicadas** el 2026-12-31 (para actualizarlas: `npx firebase-tools deploy --only hosting`):
    - https://dialcara-labs-tech.web.app/privacidad.html
    - https://dialcara-labs-tech.web.app/borrar-datos.html
 

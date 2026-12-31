@@ -4,7 +4,7 @@
 - **Icono 512×512:** [icon_512.png](icon_512.png)
 - **Gráfico de funciones 1024×500:** [grafico_1024x500.png](grafico_1024x500.png) (se genera con `node art/feature/make_feature.mjs`; vale para todos los idiomas)
 - **Capturas (1080×1920):** [capturas/](capturas/): `es_*` y `en_*` (1 mina, 2 expedición, 3 taller, 4 historia, 5 Selene, 6 archivo, 7 rutas; rehechas el 2026-12-28). Se regeneran con `tests/screenshot.tscn` (`… play lang-xx`: 1080x1920 exactos).
-- **Política de privacidad y borrado de datos:** `firebase/public/privacidad.html` y `borrar-datos.html` (contacto: soporte@apks.dialcara.tech; falta publicarlas en Firebase Hosting).
+- **Política de privacidad y borrado de datos:** `firebase/public/privacidad.html` y `borrar-datos.html` (contacto: soporte@apks.dialcara.tech; publicadas en https://dialcara-labs-tech.web.app).
 - **Categoría:** Juegos → Simulación (alternativa: Casual). **Etiquetas:** idle, minería, incremental, aventura.
 - **Contiene anuncios:** sí. **Compras en la aplicación:** sí.
 - Límites de Play: descripción corta 80 caracteres; larga 4000.

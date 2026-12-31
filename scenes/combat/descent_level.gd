@@ -10,7 +10,7 @@ extends Control
 signal done  ## el jugador cerró los resultados: volver a la mina
 
 const HUD_H := 150.0
-const BAR_H := 196.0
+const BAR_H := 212.0
 
 var level := 1
 var run: DescentRun
@@ -816,7 +816,15 @@ class DescentOverlay extends MinePainter:
 		txt(Vector2(w - 116, top + 37), "%d / %d" % [roundi(run.heat), roundi(run.max_heat())], 20, Color("fbf1dc"))
 		var hint := lv.hint()
 		if hint != "":
-			draw_multiline_string(font, Vector2(24, top + 76), hint, HORIZONTAL_ALIGNMENT_CENTER, w - 48, 20, 3,
+			# entre el calor y los botones: si la frase es larga en algún idioma, la letra se encoge
+			var room := Rect2(24, top + 48, w - 48, DescentLevel.BAR_H - 92.0 - 52.0)
+			var fs := 20
+			var hs := font.get_multiline_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, room.size.x, fs)
+			while hs.y > room.size.y and fs > 12:
+				fs -= 1
+				hs = font.get_multiline_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, room.size.x, fs)
+			var hy := room.position.y + (room.size.y - hs.y) / 2.0 + font.get_ascent(fs)
+			draw_multiline_string(font, Vector2(room.position.x, hy), hint, HORIZONTAL_ALIGNMENT_CENTER, room.size.x, fs, -1,
 				Color("ffb070") if hf >= 0.85 else Color(0.95, 0.9, 0.8))
 
 

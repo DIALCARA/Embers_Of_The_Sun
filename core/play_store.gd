@@ -10,10 +10,13 @@ extends Node
 ## confirma (si no, Play lo reembolsa a los 3 días).
 ## Suscripciones: mientras Play diga que siguen activas, se renuevan SUB_GRACE por delante.
 
-## IDs de AdMob: ahora son los de PRUEBA de Google (anuncios de muestra que no pagan). Al crear la
-## cuenta de AdMob se cambian aquí y en plugins/android/src/main/AndroidManifest.xml (APPLICATION_ID).
-const ADMOB_REWARDED := "ca-app-pub-3940256099942544/5224354917"
-const ADMOB_INTERSTITIAL := "ca-app-pub-3940256099942544/1033173712"
+## IDs de AdMob (el de la app va en plugins/android/src/main/AndroidManifest.xml, APPLICATION_ID).
+## Los reales solo se usan en la versión de Play; en desarrollo, los de PRUEBA de Google (anuncios de
+## muestra que no pagan): ver o tocar anuncios propios de verdad puede costar la cuenta.
+const ADMOB_REWARDED := "ca-app-pub-8305525054297875/3930657944"
+const ADMOB_INTERSTITIAL := "ca-app-pub-8305525054297875/4880777534"
+const TEST_REWARDED := "ca-app-pub-3940256099942544/5224354917"
+const TEST_INTERSTITIAL := "ca-app-pub-3940256099942544/1033173712"
 const SUB_GRACE := 3.0 * 86400.0
 const CONSUMABLE := ["consumable", "season"]
 
@@ -42,7 +45,10 @@ func setup(plugin) -> void:
 		else:
 			inapp.append(id)
 	native.billingStart(inapp, subs)
-	native.adsInit(ADMOB_REWARDED, ADMOB_INTERSTITIAL)
+	if OS.is_debug_build():
+		native.adsInit(TEST_REWARDED, TEST_INTERSTITIAL)
+	else:
+		native.adsInit(ADMOB_REWARDED, ADMOB_INTERSTITIAL)
 
 
 # --- Compras -------------------------------------------------------------------------

@@ -36,11 +36,11 @@
             </intent-filter>
         </service>
 
-        <!-- AdMob: ID de la app. Ahora es el de PRUEBA de Google; al crear la cuenta de AdMob se cambia
-             aquí y en core/play_store.gd (ADMOB_*), y se recompila el plugin. -->
+        <!-- AdMob: ID de la app. Los de los bloques están en core/play_store.gd (ADMOB_*).
+             Si se cambia aquí hay que recompilar el plugin. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-8305525054297875~4729422657" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
